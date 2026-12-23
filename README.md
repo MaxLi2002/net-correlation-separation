@@ -6,10 +6,7 @@ related and which variable is the confounder.
 
 The observed X-Y association mixes two parts: a direct effect and
 common variation through Z. This project studies how to separate
-them. It grew out of an earlier FNN-KPC design (feedforward-network
-residualisation plus kernel partial correlation); the current judge
-uses residual-dependence features, and KPC returns in the planned
-PINN penalty below.
+them.
 
 ## Approach
 
@@ -78,8 +75,7 @@ confounders are open boundary tests.
    features: loss = CrossEntropy + lambda * KPC, with lambda
    scheduled adaptively. The penalty encodes the separation
    constraint directly in training instead of only through
-   features, and reconnects the method to its kernel partial
-   correlation origin. Planned as a controlled comparison against
+   features. Planned as a controlled comparison against
    the current pure-CrossEntropy judge, one factor changed.
 2. **Boundary tests.** Non-smooth edge functions (piecewise,
    breakpoints) where Taylor coverage does not apply; sample-size
