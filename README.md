@@ -19,9 +19,14 @@ them.
    dataset has a known structure label: confounder, chain, or
    collider.
 2. **Separation features.** For each choice of fixed third variable,
-   both other variables are residualised on it and the residual
-   dependence is measured (correlations, higher moments, HSIC).
-   The pattern across the three choices identifies the structure.
+   both other variables are regressed on it and the residual
+   correlation is measured: how much relation remains after the
+   fixed variable is explained away. Fixing the common cause
+   removes the shared part, fixing the middle variable breaks a
+   chain, and fixing a collider creates dependence that was not
+   there. Residual correlations, higher moments and HSIC across
+   the three choices form the pattern that identifies the
+   structure.
 3. **Supervised judge.** A small feedforward network learns the
    judgement from labelled simulations and transfers to function
    families it never saw in training.
