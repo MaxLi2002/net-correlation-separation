@@ -51,6 +51,10 @@ accuracy is the primary criterion.
 
 ![Gaussian-root ablation](figures/ablation_gaussroot.svg)
 
+![Chebyshev factorial](figures/chebyshev_factorial.svg)
+
+![Zero-shot wild families](figures/zeroshot_wild.svg)
+
 Key findings from the ablation studies in `experiments/`:
 
 - Coefficient decay, not polynomial degree, drives transfer.

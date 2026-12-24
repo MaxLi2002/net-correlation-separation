@@ -79,4 +79,46 @@ fig.colorbar(im, ax=ax, shrink=0.85)
 fig.tight_layout(); fig.savefig(os.path.join(FIG, "complex_matrix.svg"))
 plt.close(fig)
 
+# 4. Basis x coefficient scheme factorial (Chebyshev vs monomial)
+s = load("chebyshev_results.json")
+arms = ["monomial-uniform", "monomial-geo", "monomial-taylor",
+        "cheb-uniform", "cheb-geo", "cheb-taylor"]
+labels = ["Monomial\nuniform", "Monomial\ngeometric", "Monomial\nTaylor decay",
+          "Chebyshev\nuniform", "Chebyshev\ngeometric", "Chebyshev\nTaylor decay"]
+overall = [pct(s, f"{a}->analytic-all-clean", "overall") for a in arms]
+conf = [pct(s, f"{a}->analytic-all-clean") for a in arms]
+x = np.arange(len(arms))
+fig, ax = plt.subplots(figsize=(8.5, 4.4))
+ax.bar(x - 0.2, [m for m, _ in overall], 0.4,
+       yerr=[sd for _, sd in overall], capsize=3, label="Overall")
+ax.bar(x + 0.2, [m for m, _ in conf], 0.4,
+       yerr=[sd for _, sd in conf], capsize=3, label="Confounder group")
+ax.set_xticks(x); ax.set_xticklabels(labels)
+ax.set_ylabel("Accuracy (%)")
+ax.set_title("Basis x coefficient scheme, degree 15\nanalytic test, all mechanisms")
+ax.set_ylim(0, 115); ax.grid(axis="y", alpha=0.3); ax.legend()
+fig.tight_layout(); fig.savefig(os.path.join(FIG, "chebyshev_factorial.svg"))
+plt.close(fig)
+
+# 5. Zero-shot wild families: simplified direct training vs baseline
+s = load("direct_cheb_results.json")
+arms = ["cheb-uniform-all", "cheb-uniform-direct", "monomial-taylor-all"]
+labels = ["Chebyshev uniform,\nfour mechanisms",
+          "Chebyshev uniform,\ndirect form only",
+          "Monomial Taylor decay,\nfour mechanisms"]
+fams = ["analytic", "nonsmooth", "slowdecay", "highfreq"]
+fam_labels = ["Analytic", "Non-smooth", "Slow-decay\nrational", "High-frequency"]
+x = np.arange(len(fams))
+fig, ax = plt.subplots(figsize=(8.5, 4.6))
+for i, (arm, label) in enumerate(zip(arms, labels)):
+    vals = [pct(s, f"{arm}->{f}") for f in fams]
+    ax.bar(x + (i - 1) * 0.27, [m for m, _ in vals], 0.27,
+           yerr=[sd for _, sd in vals], capsize=3, label=label)
+ax.set_xticks(x); ax.set_xticklabels(fam_labels)
+ax.set_ylabel("Confounder-group accuracy (%)")
+ax.set_title("Zero-shot transfer to unseen edge-function families")
+ax.set_ylim(0, 115); ax.grid(axis="y", alpha=0.3); ax.legend(fontsize=8)
+fig.tight_layout(); fig.savefig(os.path.join(FIG, "zeroshot_wild.svg"))
+plt.close(fig)
+
 print("figures written to", FIG)
