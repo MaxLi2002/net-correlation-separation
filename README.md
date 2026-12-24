@@ -8,6 +8,8 @@ The observed X-Y association mixes two parts: a direct effect and
 common variation through Z. This project studies how to separate
 them.
 
+![Feedforward judge diagram](figures/fnn-judge-diagram.svg)
+
 ## Approach
 
 1. **Simulated training set.** Edge functions are degree-15
