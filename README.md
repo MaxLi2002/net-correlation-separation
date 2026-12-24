@@ -10,12 +10,14 @@ them.
 
 ## Approach
 
-1. **Simulated training set.** Edge functions are drawn from a
-   degree-15 polynomial family with Taylor-magnitude coefficient
-   decay (c_k ~ U(-1,1)/k!), so the family covers smooth analytic
-   forms at engineering precision (Taylor remainder below 1e-5 for
-   sin(3x) on [-1,1]). Each simulated dataset has a known structure
-   label: confounder, chain, or collider.
+1. **Simulated training set.** Edge functions are degree-15
+   polynomials. The current best design samples coefficients
+   uniformly in a Chebyshev basis and trains only on the direct
+   form Y = f(X) + h(Z) + e (see findings below). An earlier design
+   used Taylor-magnitude coefficient decay (c_k ~ U(-1,1)/k!) in a
+   monomial basis with four combined mechanisms. Each simulated
+   dataset has a known structure label: confounder, chain, or
+   collider.
 2. **Separation features.** For each choice of fixed third variable,
    both other variables are residualised on it and the residual
    dependence is measured (correlations, higher moments, HSIC).
@@ -24,10 +26,12 @@ them.
    judgement from labelled simulations and transfers to function
    families it never saw in training.
 
-The confounder class includes four mechanisms from the causal
-literature, combined: direct effect plus confounding
+Four confounder mechanisms from the causal literature were tested
+as training data, combined: direct effect plus confounding
 (Y = f(X) + h(Z) + e), effect modification, post-nonlinear
 distortion (Zhang & Hyvarinen, 2009), and heteroskedastic noise.
+Test data still combines all four; training on the direct form
+alone transfers better (below).
 
 ## Results so far (simulation only)
 
@@ -60,6 +64,24 @@ Key findings from the ablation studies in `experiments/`:
   Randomised root distributions, rich features, complex-mechanism
   training and data augmentation together remove the shortcut;
   no single factor does it alone.
+- Basis choice is the root cause of the uniform-coefficient
+  collapse, not coverage. Monomial uniform coefficients at
+  degree 15 score 24% overall; Chebyshev uniform coefficients
+  score 87% overall with 97.8% confounder accuracy. The monomial
+  basis concentrates high-degree terms at the interval endpoints
+  (Runge-type behaviour); Chebyshev basis functions are bounded
+  across the interval.
+- Wider coverage wins zero-shot in some directions, not all.
+  Chebyshev-uniform training reaches 99.7% on high-frequency
+  edges never seen in training (monomial Taylor-decay: 90.5%),
+  matches on non-smooth edges for the confounder group
+  (98.2% vs 98.4%), and loses on slow-decay rational edges
+  such as the Runge function (74.2% vs 93.6% confounder).
+- Simpler training beats mechanism stacking. Training only on
+  the direct form with Chebyshev-uniform edges improves every
+  wild-family test over four-mechanism training (analytic
+  confounder 99.0%, non-smooth 99.4%, high-frequency 100%),
+  even though test data combines all four mechanisms.
 
 ## Status and limits
 
@@ -77,10 +99,10 @@ confounders are open boundary tests.
    constraint directly in training instead of only through
    features. Planned as a controlled comparison against
    the current pure-CrossEntropy judge, one factor changed.
-2. **Boundary tests.** Non-smooth edge functions (piecewise,
-   breakpoints) where Taylor coverage does not apply; sample-size
-   scan below n=500; stronger corruption than the current
-   augmentation test.
+2. **Boundary tests.** Sample-size scan below n=500; stronger
+   corruption than the current augmentation test; slow-decay
+   rational edges are the current blind spot of Chebyshev-uniform
+   sampling.
 3. **Wider structures.** Multi-dimensional and multiple
    confounders, latent confounders with proxies, measurement
    error on Z.
