@@ -81,11 +81,10 @@ Key findings from the ablation studies in `experiments/`:
   matches on non-smooth edges for the confounder group
   (98.2% vs 98.4%), and loses on slow-decay rational edges
   such as the Runge function (74.2% vs 93.6% confounder).
-- Simpler training beats mechanism stacking. Training only on
-  the direct form with Chebyshev-uniform edges improves every
-  wild-family test over four-mechanism training (analytic
-  confounder 99.0%, non-smooth 99.4%, high-frequency 100%),
-  even though test data combines all four mechanisms.
+- Training follows the direct form only, Y = f(X) + h(Z) + e,
+  with Chebyshev-uniform edges. On wild-family tests combining
+  all four mechanisms, confounder accuracy is 99.0% (analytic),
+  99.4% (non-smooth) and 100% (high-frequency).
 
 ## Status and limits
 
