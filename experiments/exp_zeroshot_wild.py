@@ -41,7 +41,7 @@ def load(name, fname):
 
 cheb = load("cheb", "exp_chebyshev.py")
 ideal = cheb.ideal
-rig = ideal.rig
+rig = ideal
 SEEDS = [0, 1, 2, 3, 4]
 
 

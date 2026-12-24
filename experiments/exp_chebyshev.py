@@ -26,11 +26,8 @@ import os
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-spec = importlib.util.spec_from_file_location(
-    "ideal", os.path.join(HERE, "exp_ideal_checks.py"))
-ideal = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(ideal)
-rig = ideal.rig
+import common as ideal
+rig = ideal
 SEEDS = [0, 1, 2, 3, 4]
 DEGREE = ideal.DEGREE
 POW = ideal.POW

@@ -35,7 +35,7 @@ def load(name, fname):
 wild = load("wild", "exp_zeroshot_wild.py")
 cheb = wild.cheb
 ideal = wild.ideal
-rig = wild.rig
+rig = ideal
 SEEDS = [0, 1, 2, 3, 4]
 
 ARMS = [("cheb-uniform-all", "cheb-uniform", "all"),
